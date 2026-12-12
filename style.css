@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -866,5 +867,876 @@ body {
   .controls button {
     font-size: 14px;
     padding: 12px 14px;
+  }
+}
+
+/* CINEMATIC MOTION UPGRADE */
+
+body {
+  background-size: 300% 300%;
+  animation: cinemaBackground 12s ease infinite;
+}
+
+@keyframes cinemaBackground {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.slide {
+  perspective: 1200px;
+  animation: cinemaEnter 1s
+    cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes cinemaEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px)
+      translateY(60px)
+      rotateX(14deg)
+      scale(.85);
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px)
+      translateY(0)
+      rotateX(0)
+      scale(1);
+    filter: blur(0);
+  }
+}
+
+.slide h1 {
+  animation: titleReveal 1s
+    .15s both;
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-35px)
+      scale(.8);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)
+      scale(1);
+    filter: blur(0);
+  }
+}
+
+.slide p {
+  animation: textReveal .9s
+    .45s both;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide {
+  animation-name: cinemaEnter,
+    neonBorder;
+  animation-duration: 1s, 4s;
+  animation-iteration-count: 1,
+    infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes neonBorder {
+  0%, 100% {
+    box-shadow:
+      0 0 20px #168cff22,
+      inset 0 0 20px #168cff11;
+  }
+  50% {
+    box-shadow:
+      0 0 45px #168cff55,
+      inset 0 0 30px #39e5ff22;
+  }
+}
+
+.controls button {
+  transition: transform .25s,
+    box-shadow .25s;
+}
+
+.controls button:hover {
+  transform: translateY(-5px)
+    scale(1.06);
+  box-shadow: 0 0 30px #168cff99;
+}
+
+.controls button:active {
+  transform: scale(.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* DYNAMIC LIGHT EFFECTS */
+
+body {
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%,
+      #00c8ff44, transparent 35%),
+    radial-gradient(circle at 80% 70%,
+      #0066ff44, transparent 40%);
+  animation: movingLights 7s
+    ease-in-out infinite alternate;
+}
+
+@keyframes movingLights {
+  from {
+    transform: translate(-8%, -5%)
+      scale(1);
+  }
+  to {
+    transform: translate(8%, 5%)
+      scale(1.2);
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle,
+      #72eaff88 1px, transparent 2px),
+    radial-gradient(circle,
+      #168cff66 1px, transparent 2px);
+  background-size:
+    90px 90px, 150px 150px;
+  animation: floatingParticles 15s
+    linear infinite;
+  opacity: .35;
+}
+
+@keyframes floatingParticles {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position:
+      90px -180px, -150px -300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+/* PARTICLE VISIBILITY FIX */
+
+body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+
+  background-image:
+    radial-gradient(circle,
+      #7cecff 2px, transparent 3px),
+    radial-gradient(circle,
+      #ffffff 1px, transparent 2px);
+
+  background-size:
+    110px 110px, 75px 75px;
+
+  opacity: .65 !important;
+
+  animation: particleFlow 8s
+    linear infinite !important;
+}
+
+@keyframes particleFlow {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position:
+      110px -220px, -75px -150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none !important;
+  }
+}
+/* HARRY CHARACTER ANIMATION */
+
+.hero .medical-visual,
+.ending .medical-visual {
+  height: auto;
+  min-height: 270px;
+  width: 100%;
+  margin: 25px auto;
+  flex-direction: column;
+}
+
+.harry-stage {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  animation: harryEnter 1.3s both;
+}
+
+.harry-character {
+  position: relative;
+  z-index: 3;
+  width: 200px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 20px;
+  filter: drop-shadow(0 0 20px #39e5ff88);
+  animation: harryFloat 3s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.harry-ring {
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed #39e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #39e5ff44;
+  animation: harryRotate 9s linear infinite;
+}
+
+.harry-ring.ring-two {
+  inset: -8px;
+  border: 3px solid transparent;
+  border-top-color: #39e5ff;
+  border-bottom-color: #168cff;
+  animation: harryRotate 5s linear infinite reverse;
+}
+
+.harry-stage::before {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border-radius: 50%;
+  background: #168cff44;
+  filter: blur(25px);
+  animation: harryGlow 3s ease-in-out infinite;
+}
+
+@keyframes harryEnter {
+  from {
+    opacity: 0;
+    transform: scale(.2) rotateY(120deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateY(0);
+  }
+}
+
+@keyframes harryFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+@keyframes harryRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes harryGlow {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.harry-character:active {
+  animation-play-state: paused;
+  scale: 1.1;
+}
+
+.hero .ecg,
+.ending .ecg {
+  width: 60%;
+  height: 45px;
+}
+
+@media (max-width: 600px) {
+  .harry-stage {
+    width: 180px;
+    height: 180px;
+  }
+
+  .harry-character {
+    width: 145px;
+    height: 160px;
+  }
+
+  .hero .medical-visual,
+  .ending .medical-visual {
+    min-height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harry-stage,
+  .harry-character,
+  .harry-ring,
+  .harry-stage::before {
+    animation: none !important;
+  }
+}
+/* HARRY VISUAL UPGRADE */
+
+.harry-stage {
+  width: 300px;
+  height: 300px;
+  margin: 15px auto;
+}
+
+.harry-character {
+  width: 245px;
+  height: 260px;
+  object-fit: contain;
+  border-radius: 35px;
+  filter: drop-shadow(0 0 25px #39e5ff99);
+  animation: harryFloatPro 3s ease-in-out infinite;
+}
+
+@keyframes harryFloatPro {
+  0%, 100% {
+    transform: translateY(0)
+      rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-25px)
+      rotate(4deg);
+  }
+}
+
+.harry-stage::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 65%;
+  height: 20px;
+  border-radius: 50%;
+  background: #39e5ff88;
+  filter: blur(12px);
+  animation: shadowPulse 3s infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: .8;
+  }
+
+  50% {
+    transform: scaleX(.65);
+    opacity: .3;
+  }
+}
+
+@media (max-width: 600px) {
+  .harry-stage {
+    width: 230px;
+    height: 230px;
+  }
+
+  .harry-character {
+    width: 190px;
+    height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harry-character,
+  .harry-stage::after {
+    animation: none !important;
+  }
+}
+/* MEDICAL MAP ANIMATION */
+
+.medical-map {
+  position: relative;
+  width: min(100%, 600px);
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid #39e5ff66;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg, #123d60, #061329
+  );
+  box-shadow: 0 0 25px #168cff33;
+  overflow: hidden;
+  animation: mapEnter 1.2s both;
+}
+
+.medical-map svg {
+  width: 100%;
+  height: auto;
+}
+
+.map-route {
+  fill: none;
+  stroke: #39e5ff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: mapRouteDraw 4s
+    ease-out infinite;
+  filter: drop-shadow(0 0 6px #39e5ff);
+}
+
+.map-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapRadar 2s infinite;
+}
+
+.map-hospital {
+  animation: hospitalGlow 2s infinite;
+}
+
+@keyframes mapEnter {
+  from {
+    opacity: 0;
+    transform: perspective(800px)
+      rotateX(35deg) scale(.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(800px)
+      rotateX(0) scale(1);
+  }
+}
+
+@keyframes mapRouteDraw {
+  0% {
+    stroke-dashoffset: 500;
+  }
+
+  75%, 100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mapRadar {
+  from {
+    transform: scale(.5);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes hospitalGlow {
+  50% {
+    filter: drop-shadow(0 0 12px #ff4568);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medical-map,
+  .map-route,
+  .map-radar,
+  .map-hospital {
+    animation: none !important;
+  }
+
+  .map-route {
+    stroke-dashoffset: 0;
+  }
+}
+/* 3D PHONE AND MAP LAYOUT */
+
+.demo-phone {
+  border: 8px solid #030b17;
+  box-shadow:
+    12px 15px 0 #102039,
+    0 25px 40px #0007,
+    0 0 30px #39e5ff44;
+  animation: phoneFloat 4s
+    ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+  0%, 100% {
+    transform: perspective(1000px)
+      rotateY(-8deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1000px)
+      rotateY(8deg) translateY(-12px);
+  }
+}
+
+.demo-phone .symptom {
+  transition: transform .3s,
+    background .3s;
+}
+
+.demo-phone .symptom:active {
+  transform: scale(.85);
+  background: #ff4568;
+}
+
+@media (min-width: 900px) {
+
+  .slide.phone {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 35px;
+  }
+
+  .phone .section-label,
+  .phone h1,
+  .phone .motion-grid,
+  .phone .progress-track {
+    grid-column: 1 / -1;
+  }
+
+  .phone h1 {
+    margin: 0;
+    font-size: 36px;
+  }
+
+  .phone .demo-phone {
+    grid-column: 1;
+    margin: 10px auto;
+    width: 220px;
+  }
+
+  .phone .medical-map {
+    grid-column: 2;
+    margin: 0;
+    padding: 12px;
+  }
+
+  .phone .medical-map svg {
+    max-height: 220px;
+  }
+
+  .phone .motion-grid {
+    margin: 10px 0;
+    grid-template-columns:
+      repeat(4, 1fr);
+  }
+
+  .phone .motion-card {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .phone > p:empty {
+    display: none;
+  }
+
+  .phone .progress-track {
+    margin-top: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-phone {
+    animation: none !important;
+  }
+}
+/* QR CODE ANIMATION */
+
+.qr-panel {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  margin: 20px auto;
+  padding: 18px;
+  border: 1px solid #39e5ff88;
+  border-radius: 20px;
+  background: #071b37;
+  animation: qrEnter 1.2s both,
+    qrGlow 3s 1.2s infinite;
+}
+
+.qr-image {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  transition: transform .3s;
+}
+
+.qr-image:active {
+  transform: scale(.93);
+}
+
+.qr-title {
+  color: #39e5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-top: 14px;
+}
+
+.qr-description {
+  color: white;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@keyframes qrEnter {
+  from {
+    opacity: 0;
+    transform: scale(.5)
+      translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1)
+      translateY(0);
+  }
+}
+
+@keyframes qrGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px #39e5ff22;
+  }
+
+  50% {
+    box-shadow: 0 0 25px #39e5ff77;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-panel {
+    animation: none !important;
+  }
+}
+/* FINAL PRESENTATION LAYOUT */
+
+body::before,
+body::after {
+  width: 100%;
+  height: 100%;
+  filter: none;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: -1 !important;
+}
+
+.slide-container {
+  width: 100%;
+  min-height: 0;
+}
+
+.slide h1 {
+  margin: 12px 0 20px;
+}
+
+.slide p {
+  margin: 15px 0;
+}
+
+.motion-grid {
+  margin: 20px 0;
+}
+
+.slide > p:empty {
+  display: none;
+}
+
+/* 아이패드 가로형 발표 화면 */
+
+@media (min-width: 900px) {
+
+  .presentation {
+    min-height: 100dvh;
+    padding: 15px 20px 100px;
+  }
+
+  .slide {
+    min-height: 0;
+    padding: 25px 35px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 12px 25px;
+    text-align: left;
+  }
+
+  .hero .section-label {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .hero h1 {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(55px, 7vw, 90px);
+    margin: 0;
+  }
+
+  .hero .medical-visual {
+    grid-column: 2;
+    grid-row: 1 / 6;
+    margin: 0;
+  }
+
+  .hero > p {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .hero .qr-panel {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 5px 0;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 5px 15px;
+  }
+
+  .hero .qr-panel a {
+    grid-row: 1 / 3;
+  }
+
+  .hero .qr-title,
+  .hero .qr-description {
+    margin: 0;
+  }
+
+  .hero > small {
+    grid-column: 1;
+    grid-row: 5;
+    font-size: 13px;
+  }
+
+  .hero .progress-track {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin-top: 12px;
+  }
+
+  .hero .harry-stage {
+    width: 270px;
+    height: 270px;
+  }
+
+  .hero .harry-character {
+    width: 225px;
+    height: 240px;
+  }
+
+  .motion-card {
+    padding: 18px 12px;
+  }
+
+  .ending .medical-visual {
+    min-height: 0;
+    margin: 10px auto;
+  }
+
+  .ending .harry-stage {
+    width: 170px;
+    height: 170px;
+  }
+
+  .ending .harry-character {
+    width: 140px;
+    height: 150px;
+  }
+
+  .ending .qr-panel {
+    margin: 10px auto;
+    padding: 10px;
+  }
+
+  .ending .motion-grid {
+    margin: 10px 0;
+  }
+
+  .ending h1 {
+    font-size: 36px;
+  }
+
+  .ending p {
+    font-size: 17px;
+  }
+}
+
+/* 좁은 편집창 및 모바일 화면 */
+
+@media (max-width: 899px) {
+  .presentation {
+    justify-content: flex-start;
+    padding-bottom: 110px;
+  }
+
+  .slide {
+    padding: 25px 15px;
   }
 }
