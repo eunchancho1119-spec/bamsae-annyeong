@@ -1,3 +1,4 @@
+const harryImage = "https://eunchancho1119-spec.github.io/bamsae-annyeong/harry.PNG?v=2";
 const slides = [
   {
     title: "밤새안녕",
@@ -188,7 +189,11 @@ function showSlide(index) {
 
   const medical = `
     <div class="medical-visual">
-      <div class="heart-icon">❤️</div>
+      <div class="harry-stage">
+  <div class="harry-ring"></div>
+  <div class="harry-ring ring-two"></div>
+  <img src="${harryImage}" class="harry-character" alt="해리">
+</div>
       <svg class="ecg" viewBox="0 0 300 90">
         <path d="M0 45 H35 L48 45 L60 15 L75 75 L90 35 L105 45 H300"/>
       </svg>
@@ -312,3 +317,163 @@ document.addEventListener("keydown", e => {
 });
 
 showSlide(0);
+/* MEDICAL MAP CONNECTION */
+
+function addMedicalMap() {
+  const phoneSlide =
+    container.querySelector(".slide.phone");
+
+  if (!phoneSlide) return;
+
+  if (phoneSlide.querySelector(".medical-map")) return;
+
+  const map = document.createElement("div");
+  map.className = "medical-map";
+
+  map.innerHTML = `
+    <div style="color:#39e5ff;
+      font-size:13px;
+      letter-spacing:3px;
+      margin-bottom:15px;">
+      MEDICAL NAVIGATION
+    </div>
+
+    <svg viewBox="0 0 340 230">
+
+      <g stroke="#274766"
+        stroke-width="15"
+        fill="none">
+
+        <path d="M0 45 H340"/>
+        <path d="M0 120 H340"/>
+        <path d="M0 190 H340"/>
+        <path d="M60 0 V230"/>
+        <path d="M180 0 V230"/>
+        <path d="M280 0 V230"/>
+
+      </g>
+
+      <g fill="#194363">
+        <rect x="80" y="65"
+          width="80" height="35" rx="5"/>
+
+        <rect x="200" y="65"
+          width="60" height="35" rx="5"/>
+
+        <rect x="80" y="140"
+          width="80" height="30" rx="5"/>
+      </g>
+
+      <path class="map-route"
+        d="M60 190 V120 H180 V45 H280"/>
+
+      <circle class="map-radar"
+        cx="60" cy="190" r="15"
+        fill="#39e5ff55"/>
+
+      <circle cx="60" cy="190"
+        r="7" fill="#39e5ff"
+        stroke="white" stroke-width="2"/>
+
+      <text x="60" y="218"
+        fill="white" font-size="12"
+        text-anchor="middle">
+        현재 위치
+      </text>
+
+      <g class="map-hospital">
+
+        <rect x="263" y="28"
+          width="34" height="34"
+          rx="9" fill="#ff4568"/>
+
+        <path d="M280 35 V55 M270 45 H290"
+          stroke="white"
+          stroke-width="5"/>
+
+        <text x="280" y="18"
+          fill="white" font-size="12"
+          text-anchor="middle">
+          의료기관
+        </text>
+
+      </g>
+
+    </svg>
+
+    <div style="color:#bce8ff;
+      font-size:13px;">
+      현재 위치 → 이동 경로 → 의료기관
+    </div>
+
+    <small style="color:#a6c7e7;">
+      의료기관 탐색 기능 시연용
+    </small>
+  `;
+
+  phoneSlide.querySelector(".demo-phone")
+    .after(map);
+}
+
+const mapObserver = new MutationObserver(
+  addMedicalMap
+);
+
+mapObserver.observe(container, {
+  childList: true
+});
+
+addMedicalMap();
+/* QR CODE CONNECTION */
+
+const qrImage =
+  "https://eunchancho1119-spec.github.io/bamsae-annyeong/qrcode.png";
+
+const appLink =
+  "https://lovable.dev/preview/ki9vfCgc1t4pt9q3D9NTkIUA632mSuBg";
+
+function addQRCode() {
+  const slide = container.querySelector(
+    ".slide.hero, .slide.ending"
+  );
+
+  if (!slide) return;
+
+  if (slide.querySelector(".qr-panel")) return;
+
+  const qr = document.createElement("div");
+
+  qr.className = "qr-panel";
+
+  qr.innerHTML = `
+    <a href="${appLink}"
+       target="_blank"
+       rel="noopener noreferrer">
+      <img src="${qrImage}"
+           class="qr-image"
+           alt="밤새안녕 앱 QR코드"
+           style="width:120px;height:120px;object-fit:contain;background:white;padding:8px;border-radius:12px;">
+    </a>
+
+    <div class="qr-title">
+      SCAN & START
+    </div>
+
+    <div class="qr-description">
+      밤새안녕 앱 바로 체험하기
+    </div>
+  `;
+
+  slide.querySelector(".progress-track")
+    .before(qr);
+}
+
+const qrObserver = new MutationObserver(
+  addQRCode
+);
+
+qrObserver.observe(container, {
+  childList: true
+});
+
+addQRCode();
