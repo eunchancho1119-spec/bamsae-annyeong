@@ -1,0 +1,870 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #168cff;
+  --cyan: #39e5ff;
+  --red: #ff4568;
+  --navy: #061329;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 20%, #124d8c 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 80%, #102e69 0%, transparent 40%),
+    linear-gradient(135deg, #030916, #071c3c, #061329);
+  background-size: 180% 180%;
+  animation: backgroundMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatGlow 8s ease-in-out infinite alternate;
+}
+
+body::before {
+  background: #008cff;
+  top: 5%;
+  left: -100px;
+}
+
+body::after {
+  background: #00d9ff;
+  bottom: 0;
+  right: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes floatGlow {
+  from { transform: translate(0, 0) scale(0.9); }
+  to { transform: translate(70px, 50px) scale(1.2); }
+}
+
+.presentation {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.slide-container {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  padding: 60px 35px;
+  border: 1px solid #70caff55;
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, #123b68dd, #071b37ee);
+  box-shadow:
+    0 20px 70px #0008,
+    0 0 35px #168cff35,
+    inset 0 0 35px #50caff12;
+  overflow: hidden;
+  text-align: center;
+  animation: slideEnter 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -40%;
+  width: 180%;
+  height: 100%;
+  transform: rotate(-25deg);
+  background: linear-gradient(
+    transparent,
+    #8be7ff20,
+    transparent
+  );
+  animation: lightSweep 4s ease-in-out infinite;
+}
+
+.slide::after {
+  content: "+";
+  position: absolute;
+  right: 35px;
+  bottom: 10px;
+  color: #43cfff25;
+  font-size: 100px;
+  font-weight: 200;
+  animation: plusPulse 3s ease-in-out infinite;
+}
+
+@keyframes slideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(55px) scale(.88) rotateX(8deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lightSweep {
+  0%, 35% { top: -110%; }
+  75%, 100% { top: 130%; }
+}
+
+@keyframes plusPulse {
+  0%, 100% { opacity: .3; transform: scale(.9); }
+  50% { opacity: .8; transform: scale(1.15); }
+}
+
+.slide h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.35;
+  text-shadow: 0 0 25px #39baff65;
+  animation: textEnter 1s .15s both;
+}
+
+.slide p {
+  position: relative;
+  z-index: 1;
+  margin-top: 25px;
+  font-size: clamp(17px, 2.5vw, 25px);
+  line-height: 1.8;
+  color: #c9e8ff;
+  animation: textEnter 1s .35s both;
+}
+
+@keyframes textEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+button {
+  border: 1px solid #72caff66;
+  border-radius: 16px;
+  padding: 15px 24px;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #168cff, #0755c8);
+  box-shadow: 0 7px 25px #087dff55;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, filter .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 12px 35px #168cff99;
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+#pageNumber {
+  min-width: 65px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #bce9ff;
+}
+
+@media (max-width: 600px) {
+  .presentation {
+    padding: 20px 14px;
+  }
+
+  .slide-container {
+    min-height: 60vh;
+  }
+
+  .slide {
+    min-height: 320px;
+    padding: 45px 20px;
+    border-radius: 23px;
+  }
+
+  .controls {
+    gap: 9px;
+  }
+
+  button {
+    padding: 13px 15px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.medical-visual {
+  position: relative;
+  width: min(100%, 520px);
+  height: 145px;
+  margin: 30px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.heart-icon {
+  font-size: 55px;
+  filter: drop-shadow(0 0 15px #ff4568);
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.13); }
+}
+
+.ecg {
+  width: 65%;
+  height: 90px;
+  overflow: visible;
+}
+
+.ecg path {
+  fill: none;
+  stroke: #39e5ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: ecgDraw 2.5s linear infinite;
+  filter: drop-shadow(0 0 7px #39e5ff);
+}
+
+@keyframes ecgDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.data-bars {
+  height: 100px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px auto;
+}
+
+.data-bars span {
+  display: block;
+  width: 20px;
+  height: var(--bar-height);
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(#39e5ff, #168cff);
+  box-shadow: 0 0 15px #168cff88;
+  transform-origin: bottom;
+  animation: barRise 1.2s ease-out both;
+}
+
+@keyframes barRise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (max-width: 600px) {
+  .medical-visual {
+    height: 110px;
+    gap: 12px;
+  }
+
+  .heart-icon {
+    font-size: 42px;
+  }
+}
+
+/* 페이지별 모션 그래픽 */
+
+.section-label {
+  color: #39e5ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  animation: labelEnter .8s both;
+}
+
+@keyframes labelEnter {
+  from {
+    opacity: 0;
+    letter-spacing: 10px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 3px;
+  }
+}
+
+.motion-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 30px 0;
+  perspective: 1000px;
+}
+
+.motion-grid:empty {
+  display: none;
+}
+
+.motion-card {
+  position: relative;
+  flex: 1 1 160px;
+  padding: 24px 15px;
+  border: 1px solid #39e5ff55;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg, #194e80, #102746
+  );
+  box-shadow: 0 10px 25px #0004;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.7;
+  animation: cardPop .8s both;
+  animation-delay: calc(.15s + var(--i) * .18s);
+  transition: box-shadow .3s, scale .3s;
+}
+
+.motion-card:hover {
+  scale: 1.04;
+  box-shadow: 0 0 30px #168cff88;
+}
+
+.card-number {
+  display: block;
+  color: #39e5ff;
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(.75);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 표지 */
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 110px);
+  color: white;
+  animation: heroZoom 1.2s both;
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: 0;
+    transform: scale(.4);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* 문제 정의 */
+
+.problem .motion-card:first-child {
+  background: linear-gradient(
+    135deg, #ff4568, #ad173c
+  );
+  animation: cardPop .8s both,
+    warningGlow 2s 1s infinite;
+}
+
+@keyframes warningGlow {
+  50% {
+    box-shadow: 0 0 35px #ff456888;
+  }
+}
+
+/* 핵심 고객 */
+
+.people .motion-card:first-child {
+  animation: enterLeft 1s both;
+}
+
+.people .motion-card:last-child {
+  animation: enterRight 1s .2s both;
+}
+
+@keyframes enterLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes enterRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 서비스 연결 과정 */
+
+.flow .motion-card {
+  background: linear-gradient(
+    135deg, #168cff, #0750ba
+  );
+  animation: flowEnter .7s both;
+  animation-delay: calc(var(--i) * .25s);
+}
+
+.flow .motion-card:nth-child(2) {
+  background: linear-gradient(
+    135deg, #ff4568, #b71942
+  );
+}
+
+@keyframes flowEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-45px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 스마트폰 UI */
+
+.demo-phone {
+  position: relative;
+  z-index: 2;
+  width: min(260px, 100%);
+  margin: 25px auto;
+  padding: 25px 15px;
+  border: 7px solid #050c19;
+  border-radius: 35px;
+  background: #eef7ff;
+  color: #102746;
+  box-shadow: 0 15px 40px #0008;
+  animation: phoneEnter 1.2s both;
+}
+
+.demo-phone p {
+  color: #102746;
+  font-size: 15px;
+}
+
+.demo-phone .demo-result {
+  padding: 15px;
+  background: #e1efff;
+  border-radius: 12px;
+}
+
+.demo-phone button {
+  margin: 4px;
+}
+
+@keyframes phoneEnter {
+  from {
+    opacity: 0;
+    transform: rotateY(-65deg) scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) scale(1);
+  }
+}
+
+/* 기술 구조 레이어 */
+
+.layers .motion-grid {
+  flex-direction: column;
+  align-items: center;
+}
+
+.layers .motion-card {
+  flex: auto;
+  width: calc(100% - var(--i) * 7%);
+  animation: layerEnter .9s both;
+  animation-delay: calc(var(--i) * .2s);
+}
+
+@keyframes layerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-65px) rotateX(45deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* 차별성 비교 */
+
+.compare .motion-card:nth-child(-n+3) {
+  background: #24364e;
+  border-color: #71809655;
+}
+
+.compare .motion-card:nth-child(n+4) {
+  background: linear-gradient(
+    135deg, #168cff, #0848a9
+  );
+  animation-name: flipEnter;
+}
+
+/* 시장 규모 */
+
+.market .motion-grid {
+  flex-direction: column;
+  align-items: center;
+}
+
+.market .motion-card {
+  flex: auto;
+  width: calc(100% - var(--i) * 20%);
+  border-radius: 100px;
+  animation: marketExpand 1s both;
+  animation-delay: calc(var(--i) * .3s);
+}
+
+@keyframes marketExpand {
+  from {
+    opacity: 0;
+    transform: scaleX(.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* 실행 및 확장 타임라인 */
+
+.timeline .motion-grid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #39e5ff;
+  box-shadow: 0 0 15px #39e5ff;
+  transform-origin: left;
+  animation: lineGrow 1.5s both;
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 수익 모델 */
+
+.revenue .motion-card:nth-child(3) {
+  background: linear-gradient(
+    135deg, #ff4568, #b71942
+  );
+  box-shadow: 0 0 25px #ff456855;
+}
+
+/* 팀원 카드 */
+
+.team .motion-card {
+  animation: flipEnter 1s both;
+  animation-delay: calc(var(--i) * .2s);
+}
+
+@keyframes flipEnter {
+  from {
+    opacity: 0;
+    transform: rotateY(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+
+/* 마지막 페이지 */
+
+.ending h1 {
+  animation: heroZoom 1.3s both;
+}
+
+.ending .motion-card {
+  background: linear-gradient(
+    135deg, #ff4568, #ac1538
+  );
+}
+
+/* 발표 진행률 */
+
+.progress-track {
+  height: 5px;
+  width: 100%;
+  margin-top: 30px;
+  background: #ffffff20;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg, #168cff, #39e5ff
+  );
+  box-shadow: 0 0 12px #39e5ff;
+  transform-origin: left;
+  animation: lineGrow .9s both;
+}
+
+/* 아이패드 및 모바일 최적화 */
+
+@media (max-width: 600px) {
+  .motion-card {
+    flex-basis: 130px;
+    font-size: 14px;
+    padding: 18px 12px;
+  }
+
+  .section-label {
+    font-size: 11px;
+  }
+
+  .slide h1 {
+    font-size: 27px;
+  }
+
+  .hero h1 {
+    font-size: 55px;
+  }
+
+  .motion-grid {
+    gap: 10px;
+  }
+
+  .slide {
+    padding: 30px 18px;
+  }
+}
+
+/* 발표 화면 최적화 */
+
+body {
+  background-attachment: fixed;
+}
+
+.presentation {
+  min-height: 100dvh;
+  padding-bottom: 110px;
+}
+
+.slide-container {
+  max-width: 1250px;
+  min-height: 0;
+}
+
+.slide {
+  width: 100%;
+  padding: 35px 30px;
+}
+
+/* 하단 버튼 고정 */
+
+.controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 15px 10px;
+  padding-bottom: calc(15px + env(safe-area-inset-bottom));
+  background: #061329e8;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid #39e5ff44;
+  z-index: 100;
+}
+
+/* 움직이는 배경 격자 */
+
+.presentation::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#39e5ff0c 1px, transparent 1px),
+    linear-gradient(90deg, #39e5ff0c 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: gridMove 8s linear infinite;
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 45px 45px;
+  }
+}
+
+/* 카드 내부 빛 이동 */
+
+.motion-card {
+  overflow: hidden;
+}
+
+.motion-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    #ffffff22 50%,
+    transparent 80%
+  );
+  transform: translateX(-150%);
+  animation: cardShine 5s infinite;
+  animation-delay: calc(var(--i) * .4s);
+}
+
+@keyframes cardShine {
+  0%, 30% {
+    transform: translateX(-150%);
+  }
+  65%, 100% {
+    transform: translateX(150%);
+  }
+}
+
+/* 가로형 발표 화면 */
+
+@media (min-width: 900px) {
+  .slide {
+    min-height: 480px;
+    padding: 40px 55px;
+  }
+
+  .slide h1 {
+    font-size: clamp(32px, 4vw, 55px);
+  }
+
+  .hero h1 {
+    font-size: 100px;
+  }
+
+  .motion-grid {
+    flex-wrap: wrap;
+  }
+
+  .motion-card {
+    flex-basis: 180px;
+    padding: 25px 20px;
+  }
+
+  .phone .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .slide {
+    padding: 25px 15px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .controls button {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
