@@ -484,3 +484,25 @@ qrObserver.observe(container, {
 });
 
 addQRCode();
+
+const teamIndex = slides.findIndex(s => s.type === "team");
+
+if (teamIndex !== -1) {
+  slides.splice(teamIndex, 1);
+}
+
+slides.push({
+  title: "김둘이조",
+  label: "T | TEAM INTRODUCTION",
+  type: "team",
+  items: [
+    "김경아<br>앱 보완 및 자료조사",
+    "이지현<br>발표",
+    "조은찬<br>PPT 및 HTML 제작",
+    "김윤정<br>앱 보완 및 자료조사"
+  ],
+  text: "함께 만드는 더 안전한 밤, 밤새안녕"
+});
+
+showSlide(0);
+
