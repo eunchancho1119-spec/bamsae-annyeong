@@ -140,11 +140,6 @@ const slides = [
     ],
     text: ""
   },
-  {
-    title: "작고 명확한 팀, 촘촘한 검수 체계",
-    label: "T | TEAM",
-
-  {
     title: "김둘이조",
     label: "T | TEAM INTRODUCTION",
     type: "team",
@@ -155,9 +150,6 @@ const slides = [
       "김윤정<br>앱 보완 및 자료조사"
     ],
     text: "함께 만드는 더 안전한 밤, 밤새안녕"
-  },
-
-    text: "주 1회 제품 리뷰 · 의료정보 변경관리 · 안전 이슈 즉시 에스컬레이션"
   },
   {
     title: "밤의 불안을<br>안전한 다음 행동으로",
